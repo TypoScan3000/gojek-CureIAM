@@ -9,14 +9,14 @@ def send(from_addr, to_addrs, subject, content,
                username='', password='', debug=0):
     """Send email message.
 
-    When ``ssl_mode` is ``'ssl'`` and ``host`` is uspecified or
+    When ``ssl_mode`` is ``'ssl'`` and ``host`` is unspecified or
     specified as ``''`` (the default), the local host is used. When
     ``ssl_mode`` is ``'ssl'`` and ``port`` is unspecified or specified
     as ``0``, the standard SMTP-over-SSL port, i.e., port 465, is used.
     See :class:`smtplib.SMTP_SSL` documentation for more details on
     this.
 
-    When ``ssl_mode`` is ``'ssl'` and if ``host`` or ``port`` are
+    When ``ssl_mode`` is ``'ssl'`` and if ``host`` or ``port`` are
     unspecified, i.e., if host or port are ``''`` and/or ``0``,
     respectively, the OS default behavior is used. See
     :class:`smtplib.SMTP` documentation for more details on this.
@@ -38,8 +38,9 @@ def send(from_addr, to_addrs, subject, content,
       appropriate port is chosen automatically.
 
     With these recommendations, this function should do the right thing
-    automatically, i.e., connect to port 465 if ``use_ssl`` is
-    unspecified or ``False`` and port 25 if ``use_ssl`` is ``True``.
+    automatically, i.e., connect to port 465 if ``ssl_mode`` is
+    unspecified or ``'ssl'`` and port 25 if ``ssl_mode`` is
+    ``'starttls'`` or ``'disable'``.
 
     Note that in case of SMTP, there are two different encryption
     protocols in use:
@@ -53,7 +54,7 @@ def send(from_addr, to_addrs, subject, content,
       makes an explicit request to switch to SSL/TLS by sending the
       ``STARTTLS`` command to the server. This occurs typically on port
       25 or port 587. Set ``ssl_mode`` to ``'starttls'`` to enable this
-      behaviour
+      behaviour.
 
     If ``username`` is unspecified or specified as an empty string, no
     SMTP authentication is done. If ``username`` is specified as a

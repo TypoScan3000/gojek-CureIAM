@@ -25,7 +25,7 @@ more details on OAuth 2.0 scopes for Google APIs."""
 _GCP_SCOPES = ['https://www.googleapis.com/*']
 
 class GCPCloudIAMRecommendations:
-    """GCP cloud IAM recomendation plugin."""
+    """GCP cloud IAM recommendation plugin."""
 
     def __init__(self, key_file_path, projects='*', processes=4, threads=10):
         """Create an instance of :class:`GCPCloudIAMRecommendations` plugin.
@@ -46,11 +46,11 @@ class GCPCloudIAMRecommendations:
         #     self._key_file_path, scopes=_GCP_SCOPES)
 
 
-        # testing the use case, will remove it later if it's not work #
+        # testing the use case, will remove it later if it doesn't work #
         credentials = util_gcp.get_service_account_class().from_service_account_file(
             self._key_file_path, scopes=_GCP_SCOPES)
 
-        # testing the use case, will remove it later if it's not work #
+        # testing the use case, will remove it later if it doesn't work #
 
         # Scan needs to be done for list of projects or all the projects
         # projects='*' indicates all projects

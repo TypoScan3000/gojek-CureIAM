@@ -72,7 +72,7 @@ class EsStore:
         return json.dumps(action_def) + '\n' + json.dumps(src_def) + '\n'
 
     def _flush(self):
-        """Bulk insert buffered records into Elasticserach."""
+        """Bulk insert buffered records into Elasticsearch."""
         try:
             # print (f"=== {self._buffer} ===")
             resp = self._es.bulk(

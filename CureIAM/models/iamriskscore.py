@@ -26,7 +26,7 @@ class IAMRiskScoreModel:
 
     def score(self):
         """This function will return the score for a specific record
-        This will work on the paramters and will create risk score and
+        This will work on the parameters and will create risk score and
         safe_to_apply_score
         
         parameters:
@@ -45,14 +45,14 @@ class IAMRiskScoreModel:
             - total_permissions
 
         inferences:
-        - helpful_in_collector_enforement:
+        - helpful_in_collector_enforcement:
             - safe_to_apply_recommendation_score ∝ (account_type == {user, group})
             - safe_to_apply_recommendation_score ∝ (last time permissions used)
-            - safe_to_apply_recommendation_score 1/∝ (account_type == {service_account, terraform_account, provisioned throught IaC scripts})
+            - safe_to_apply_recommendation_score 1/∝ (account_type == {service_account, terraform_account, provisioned through IaC scripts})
             - safe_to_apply_recommendation_score ∝ (suggestion_type == {REMOVE_ROLE}
             - safe_to_apply_recommendation_score 1/∝ (suggestion_type == {REPLACE_ROLE, REPLACE_ROLE_CUSTOMIZABLE})
             - safe_to_apply_recommendation_score 1/∝ (excess_permissions) -- Code Cracking changes ??
-        - helpful_in_auditing_dashabord:
+        - helpful_in_auditing_dashboard:
             - risk_index ∝ (account_type == {account_type == service_account})
             - risk_index 1/∝ (account_type == {user, group})
             - risk_index ∝ {excess_permissions}
@@ -67,7 +67,7 @@ class IAMRiskScoreModel:
         _total_permissions = int(self._record['account_total_permissions'] if self._record['account_total_permissions'] is not None else _used_permissions + 1)
 
         _excess_permissions = _total_permissions - _used_permissions
-        # In case excess permissions are 0, make sure the excess permissions are set to 1, other wise this
+        # In case excess permissions are 0, make sure the excess permissions are set to 1, otherwise this
         # will throw error in production.
         if _excess_permissions < 1 :
             _excess_permissions = 1

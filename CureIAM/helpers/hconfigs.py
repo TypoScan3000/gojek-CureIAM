@@ -10,7 +10,7 @@ from CureIAM.helpers import hlogging
 _log = hlogging.get_logger(__name__)
 
 """
-    Will deprecated this function soon
+    Will deprecate this function soon
 """
 def load(config_paths):
     """Load configuration from specified configuration paths.

@@ -82,7 +82,7 @@ DEFAULT_LOGGING_CONFIG = { #temporary config for logging, will move it to yaml f
 }
 
 """
-    Will deprecated this function soon, BETA Testing
+    Will deprecate this function soon, BETA Testing
 """
 def get_logger(name):
     # process_name = current_process()
@@ -96,7 +96,7 @@ def get_logger(name):
 
     return logging.getLogger(name)
 
-def obfuscated(data): #it only for demo purposed
+def obfuscated(data): #it only for demo purposes
     len_data = len(data)
     idx = data.find('-')
 

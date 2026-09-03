@@ -28,7 +28,7 @@ def build_resource(service_name, key_file_path, version='v1'):
 
         credential = set_service_account(key_file_path)
 
-        # Entire set of service list can be obatinaed from this gcloud command
+        # Entire set of service list can be obtained from this gcloud command
         # gcloud services list --available
 
         return discovery.build(service_name,
